@@ -1,0 +1,127 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    line-height: 1.4;
+
+}
+
+body{
+    margin: 200px 400px;
+    background-color:black;
+}
+
+.card-container{
+    perspective: 1000px;
+    width: 350px;
+    height: 250px;
+    margin: 100px auto;
+}
+
+.card{
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d ;
+    transition: transform 0.6s ease-in-out;
+}
+
+/* flip */
+.card-container:hover .card{
+    transform: rotateY(180deg);
+}
+
+/* frontcard and backcard overlapping of info 
+overflow - hidden takes content to its border */
+
+.frontcard,
+.backcard{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    box-shadow: 6px 12px 15px #f71a1a;
+    overflow: hidden;
+}
+
+
+.frontcard{
+    background-color: white;
+    padding: 25px;
+    
+}
+
+.frontcard img{
+    max-width: 2000%;
+    display: block;
+    
+}
+/* backcard design
+background and background-size is responsible for frontcard disapper */
+.backcard{
+    position: relative;
+    padding: 6px;
+    border-radius: 20px;
+    background: linear-gradient(90deg, rgb(105, 149, 245),rgb(86, 97, 221),rgb(13, 87, 170),rgb(56, 226, 238),rgb(11, 11, 155));
+    background-size: 300% 300%;
+    animation: flow-border 3s linear infinite;
+    transform: rotateY(180deg);
+}
+
+.backcard-content{
+    background-color: black;
+    color: white;
+    border-radius: 5px;
+    padding: 16px 20px 12px 20px;
+    height: 100%;
+    overflow-y: auto;
+    text-align: left;
+}
+
+.name{
+    font-size: 20px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: rgb(9, 126, 172);
+    margin-bottom: 8px;
+}
+
+.title{
+    font-size: 15px;
+    font-weight: 800;
+    margin: 8px 0;
+}
+
+.description{
+    font-size: 0.85rem;
+    color: rgb(61, 248, 239);
+    margin-bottom: 10px;
+}
+
+strong{
+    color: rgb(207, 10, 181);
+    text-transform: capitalize;
+}
+
+.btn{
+    padding: 6px 5px;
+    border: 3px solid rgb(230, 209, 21);
+    background-color: rgb(50, 175, 144);
+    color: rgb(39, 7, 116);
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 10px;
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 0px;
+
+}
+
+.btn:hover{
+    background-color: rgb(231, 218, 30);
+    color: rgb(36, 14, 163);
+   
+}
